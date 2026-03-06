@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>货币金融学·思维导引 | 上海交通大学</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #c8161e;
+  --red-dark: #8b0d13;
+  --red-light: #f5dede;
+  --gold: #d4a843;
+  --ink: #1a1008;
+  --ink-light: #3d2b1a;
+  --paper: #faf7f2;
+  --paper-warm: #f3ede3;
+  --paper-mid: #e8dece;
+  --sage: #4a6741;
+  --blue: #1a3a5c;
+  --blue-light: #d5e4f0;
+  --correct: #2d6a2d;
+  --correct-bg: #e6f4e6;
+  --wrong: #8b1a1a;
+  --wrong-bg: #f4e6e6;
+  --neutral: #5a4a3a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Sans SC', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ───── HERO ───── */
+.hero {
+  background: var(--ink);
+  padding: 48px 24px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 30px,
+    rgba(200,22,30,0.04) 30px,
+    rgba(200,22,30,0.04) 31px
+  );
+}
+.hero-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.hero-tag {
+  display: inline-block;
+  background: var(--red);
+  color: white;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  padding: 4px 12px;
+  margin-bottom: 16px;
+  font-family: 'DM Mono', monospace;
+}
+.hero h1 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(24px, 5vw, 42px);
+  color: #f5f0e8;
+  line-height: 1.2;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+.hero h1 em {
+  color: var(--gold);
+  font-style: normal;
+}
+.hero-sub {
+  color: #8a7a6a;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+/* ───── PROGRESS BAR ───── */
+.progress-strip {
+  background: var(--ink-light);
+  height: 6px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  width: 0%;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ───── NAV DOTS ───── */
+.nav-dots {
+  display: flex;
+  gap: 8px;
+  padding: 16px 24px;
+  background: var(--paper-warm);
+  border-bottom: 1px solid var(--paper-mid);
+  position: sticky;
+  top: 6px;
+  z-index: 99;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-dots::-webkit-scrollbar { display: none; }
+.nav-dot {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--paper-mid);
+  background: white;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--neutral);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.nav-dot:hover { border-color: var(--red); color: var(--red); background: var(--red-light); }
+.nav-dot.active { background: var(--red); border-color: var(--red); color: white; }
+.nav-dot.active:hover { background: var(--red-dark); }
+.nav-dot.completed { border-color: var(--correct); color: var(--correct); }
+.nav-dot.completed .dot-num { background: var(--correct); color: white; }
+.dot-num {
+  width: 18px; height: 18px;
+  background: var(--paper-mid);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  font-family: 'DM Mono', monospace;
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.nav-dot.active .dot-num { background: rgba(255,255,255,0.3); }
+
+/* ───── MAIN ───── */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+/* ───── QUESTION CARD ───── */
+.q-card {
+  background: white;
+  border: 1px solid var(--paper-mid);
+  border-radius: 2px;
+  margin-bottom: 32px;
+  overflow: hidden;
+  display: none;
+  animation: slideIn 0.4s ease;
+}
+.q-card.visible { display: block; }
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.q-header {
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid var(--paper-mid);
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.q-num {
+  flex-shrink: 0;
+  width: 36px; height: 36px;
+  background: var(--red);
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 2px;
+  margin-top: 2px;
+}
+.q-meta { flex: 1; }
+.q-label {
+  font-size: 11px;
+  color: var(--neutral);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  font-family: 'DM Mono', monospace;
+}
+.q-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(15px, 2.5vw, 18px);
+  line-height: 1.6;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ───── KNOWLEDGE HOOKS ───── */
+.knowledge-hooks {
+  padding: 16px 28px;
+  background: var(--blue-light);
+  border-bottom: 1px solid #c8dde8;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.hooks-label {
+  font-size: 11px;
+  color: var(--blue);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 1px;
+  font-weight: 500;
+  margin-right: 4px;
+}
+.hook-chip {
+  background: white;
+  border: 1px solid #aac5d8;
+  color: var(--blue);
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.hook-chip:hover, .hook-chip.active {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+
+/* ───── THINKING STEPS ───── */
+.steps-container {
+  padding: 24px 28px;
+}
+
+.step {
+  margin-bottom: 20px;
+  opacity: 0.35;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.step.unlocked {
+  opacity: 1;
+  pointer-events: auto;
+}
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.step-icon {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--paper-mid);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.step.unlocked .step-icon { background: var(--gold); }
+.step-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-light);
+  letter-spacing: 0.3px;
+}
+
+/* Multiple choice */
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-left: 38px;
+}
+@media (max-width: 600px) { .choices { grid-template-columns: 1fr; } }
+
+.choice-btn {
+  background: var(--paper);
+  border: 1.5px solid var(--paper-mid);
+  border-radius: 4px;
+  padding: 10px 14px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: 'Noto Sans SC', sans-serif;
+  color: var(--ink-light);
+  line-height: 1.5;
+  transition: all 0.15s;
+  position: relative;
+}
+.choice-btn:hover:not(:disabled) {
+  border-color: var(--red);
+  background: var(--red-light);
+  color: var(--ink);
+}
+.choice-btn.selected-correct {
+  background: var(--correct-bg);
+  border-color: var(--correct);
+  color: var(--correct);
+}
+.choice-btn.selected-wrong {
+  background: var(--wrong-bg);
+  border-color: var(--wrong);
+  color: var(--wrong);
+}
+.choice-btn.reveal-correct {
+  background: var(--correct-bg);
+  border-color: var(--correct);
+  color: var(--correct);
+  opacity: 0.7;
+}
+.choice-btn:disabled { cursor: not-allowed; }
+
+/* Feedback box */
+.feedback-box {
+  margin-left: 38px;
+  margin-top: 8px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.6;
+  display: none;
+}
+.feedback-box.show { display: block; }
+.feedback-box.correct {
+  background: var(--correct-bg);
+  border-left: 3px solid var(--correct);
+  color: var(--correct);
+}
+.feedback-box.wrong {
+  background: var(--wrong-bg);
+  border-left: 3px solid var(--wrong);
+  color: var(--wrong);
+}
+.feedback-box.info {
+  background: var(--blue-light);
+  border-left: 3px solid var(--blue);
+  color: var(--blue);
+}
+
+/* Text input for open questions */
+.open-input-wrap {
+  margin-left: 38px;
+}
+.open-input {
+  width: 100%;
+  border: 1.5px solid var(--paper-mid);
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--paper);
+  resize: vertical;
+  min-height: 70px;
+  transition: border-color 0.15s;
+}
+.open-input:focus {
+  outline: none;
+  border-color: var(--red);
+}
+.reveal-btn {
+  margin-top: 8px;
+  padding: 8px 20px;
+  background: var(--ink);
+  color: white;
+  border: none;
+  border-radius: 3px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.reveal-btn:hover { background: var(--red); }
+
+/* Insight callout */
+.insight-box {
+  margin-left: 38px;
+  margin-top: 8px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #fef9f0, #fdf3e3);
+  border: 1px solid #e8d5a0;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-light);
+  display: none;
+}
+.insight-box.show { display: block; }
+.insight-box strong {
+  color: var(--red-dark);
+  font-weight: 600;
+}
+.insight-icon {
+  font-size: 16px;
+  margin-right: 6px;
+}
+
+/* Diagram */
+.flow-diagram {
+  margin-left: 38px;
+  margin-top: 8px;
+  padding: 16px;
+  background: var(--paper);
+  border: 1px solid var(--paper-mid);
+  border-radius: 4px;
+  font-size: 12px;
+  display: none;
+}
+.flow-diagram.show { display: block; }
+.flow-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.flow-box {
+  padding: 5px 12px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.flow-box.cause { background: #dce8f5; color: #1a3a5c; border: 1px solid #aac5d8; }
+.flow-box.effect { background: #fce8d4; color: #6b3010; border: 1px solid #e0b894; }
+.flow-box.warn { background: var(--wrong-bg); color: var(--wrong); border: 1px solid #e0b0b0; }
+.flow-box.good { background: var(--correct-bg); color: var(--correct); border: 1px solid #a0c8a0; }
+.flow-box.neutral { background: var(--paper-mid); color: var(--ink-light); border: 1px solid #c8baa8; }
+.flow-arrow { color: var(--neutral); font-size: 14px; }
+.flow-label {
+  font-size: 11px;
+  color: var(--neutral);
+  font-style: italic;
+  margin-top: 2px;
+  margin-left: 4px;
+}
+
+/* Spectrum slider */
+.spectrum-wrap {
+  margin-left: 38px;
+  margin-top: 8px;
+  padding: 16px;
+  background: var(--paper);
+  border: 1px solid var(--paper-mid);
+  border-radius: 4px;
+  display: none;
+}
+.spectrum-wrap.show { display: block; }
+.spectrum-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--correct), #f0c040, var(--red));
+  position: relative;
+  margin-bottom: 8px;
+}
+.spectrum-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--neutral);
+  margin-bottom: 12px;
+}
+.spectrum-point {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px; height: 14px;
+  background: white;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  transition: left 0.4s ease;
+}
+
+/* Next step button */
+.next-step-btn {
+  margin-left: 38px;
+  margin-top: 10px;
+  padding: 8px 20px;
+  background: transparent;
+  border: 1.5px solid var(--red);
+  color: var(--red);
+  border-radius: 3px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: none;
+}
+.next-step-btn.show { display: inline-block; }
+.next-step-btn:hover { background: var(--red); color: white; }
+
+/* ───── SUMMARY ───── */
+.summary-card {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 24px 28px;
+  border-radius: 2px;
+  margin-top: 8px;
+  display: none;
+}
+.summary-card.show { display: block; animation: slideIn 0.4s ease; }
+.summary-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.summary-points {
+  list-style: none;
+}
+.summary-points li {
+  padding: 6px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding-left: 20px;
+  position: relative;
+  color: #c8bfb0;
+}
+.summary-points li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 11px;
+  top: 8px;
+}
+
+/* ───── NEXT QUESTION BTN ───── */
+.q-footer {
+  padding: 16px 28px;
+  border-top: 1px solid var(--paper-mid);
+  background: var(--paper-warm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  display: none;
+}
+.q-footer.show { display: flex; }
+.q-status {
+  font-size: 12px;
+  color: var(--neutral);
+  font-family: 'DM Mono', monospace;
+}
+.next-q-btn {
+  padding: 10px 24px;
+  background: var(--red);
+  color: white;
+  border: none;
+  border-radius: 3px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-weight: 500;
+}
+.next-q-btn:hover { background: var(--red-dark); }
+
+/* ───── COMPLETION ───── */
+.completion-screen {
+  display: none;
+  text-align: center;
+  padding: 60px 24px;
+  animation: slideIn 0.5s ease;
+}
+.completion-screen.show { display: block; }
+.comp-badge {
+  width: 80px; height: 80px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  margin: 0 auto 24px;
+  box-shadow: 0 4px 24px rgba(212,168,67,0.4);
+}
+.comp-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.comp-sub {
+  color: var(--neutral);
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 500px;
+  margin: 0 auto 32px;
+}
+.restart-btn {
+  padding: 12px 32px;
+  background: var(--ink);
+  color: white;
+  border: none;
+  border-radius: 3px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.restart-btn:hover { background: var(--red); }
+
+/* ───── TOOLTIP ───── */
+.tooltip-wrap {
+  position: relative;
+  display: inline-block;
+}
+.tooltip-text {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: white;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 3px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  z-index: 50;
+  max-width: 200px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.4;
+}
+.tooltip-wrap:hover .tooltip-text { opacity: 1; }
+
+/* Mobile */
+@media (max-width: 600px) {
+  .q-header, .steps-container, .q-footer { padding-left: 16px; padding-right: 16px; }
+  .knowledge-hooks { padding: 12px 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">SJTU · 货币金融学 · 思维导引</div>
+    <h1>五个问题，<em>五条思路</em></h1>
+    <p class="hero-sub">通过逐步拆解，引导你用知识点构建完整的分析框架</p>
+  </div>
+</div>
+
+<div class="progress-strip"><div class="progress-fill" id="progressBar"></div></div>
+
+<div class="nav-dots" id="navDots"></div>
+
+<main id="mainContent">
+  <!-- Questions injected by JS -->
+  <div class="completion-screen" id="completionScreen">
+    <div class="comp-badge">🎓</div>
+    <div class="comp-title">思维训练完成</div>
+    <p class="comp-sub">你已经完成了全部五个问题的思维导引。<br>货币金融学的核心在于：<strong>理解货币的本质、利率的机制与金融市场的逻辑</strong>。</p>
+    <button class="restart-btn" onclick="restart()">重新开始</button>
+  </div>
+</main>
+
+<script>
+// ─────────────────────────────────────────
+// DATA: 5 questions with guided thinking steps
+// ─────────────────────────────────────────
+const questions = [
+{
+  id: 1,
+  label: "货币本质",
+  text: "货币是财富吗？如果央行多印一倍的钱，国家是不是就富裕了一倍？",
+  hooks: ["货币数量论", "费雪方程式", "实际财富 vs 名义财富", "通货膨胀"],
+  steps: [
+    {
+      type: "choice",
+      icon: "🔍",
+      title: "先理清概念：什么是\"财富\"？",
+      question: "以下哪项属于真实财富（Real Wealth）？",
+      choices: [
+        { text: "银行账户里的存款余额", correct: false },
+        { text: "工厂的机器、土地、劳动力和技术", correct: true },
+        { text: "央行印制的百元钞票", correct: false },
+        { text: "证券市场的市值总和", correct: false }
+      ],
+      feedback: {
+        correct: "✓ 正确！真实财富是经济中的实物资产和生产能力——机器、土地、劳动、知识。货币只是交换媒介，本身不是财富。",
+        wrong: "这是名义资产，不是真实财富。真实财富指生产实物商品和服务的能力。"
+      },
+      nextLabel: "下一步：看印钱的效果"
+    },
+    {
+      type: "diagram",
+      icon: "📐",
+      title: "核心公式：费雪方程式",
+      diagramId: "fisherDiagram",
+      insight: "费雪方程式 MV = PT 告诉我们：<strong>货币数量(M) × 流通速度(V) = 价格水平(P) × 交易量(T)</strong>。\n如果V和T不变，M增加一倍 → P也增加一倍，即通货膨胀。物价翻倍，购买力不变。",
+      nextLabel: "下一步：验证结论"
+    },
+    {
+      type: "choice",
+      icon: "🏛️",
+      title: "历史验证：以史为鉴",
+      question: "历史上央行大量印钱后，实际发生了什么？",
+      choices: [
+        { text: "德国1923年：威玛共和国狂印钞，经济腾飞", correct: false },
+        { text: "德国1923年：恶性通胀，需要独轮车运钞票买面包", correct: true },
+        { text: "津巴布韦2008年：印钞让人均收入增长", correct: false },
+        { text: "以上印钞都让国家更富裕了", correct: false }
+      ],
+      feedback: {
+        correct: "✓ 历史一再证明：超量印钞导致恶性通胀，真实财富（生产力）并未增加，只是钞票贬值了。",
+        wrong: "请再想想。历史上超量印钞的国家，最终都遭遇了严重的通货膨胀危机。"
+      },
+      nextLabel: "查看完整思路"
+    },
+    {
+      type: "summary",
+      icon: "💡",
+      title: "思维小结",
+      points: [
+        "货币 ≠ 财富。货币是交换媒介，财富是实物产能（劳动、资本、技术）",
+        "根据MV=PT：若V、T不变，M翻倍 → P翻倍，购买力不变",
+        "所以多印一倍钱，只会让价格翻倍，国家并不会更富裕",
+        "例外：如果印钱能刺激本来闲置的生产能力（T增加），才有可能增加真实财富",
+        "关键命题：弗里德曼——「通货膨胀无论何时何地都是货币现象」"
+      ]
+    }
+  ]
+},
+{
+  id: 2,
+  label: "信息不对称",
+  text: "为什么正规银行不愿给没有信用记录的人提供无抵押消费贷款，而民间网贷愿意提供？网贷如何覆盖风险？",
+  hooks: ["信息不对称", "逆向选择", "道德风险", "风险定价", "P2P崩盘"],
+  steps: [
+    {
+      type: "choice",
+      icon: "🔍",
+      title: "识别核心问题：银行面临什么困境？",
+      question: "银行拒绝给无信用记录者贷款，根本原因是什么？",
+      choices: [
+        { text: "银行不够有爱心，嫌贫爱富", correct: false },
+        { text: "无法区分\"好客户\"和\"坏客户\"，存在信息不对称", correct: true },
+        { text: "银行资金不够，贷不了那么多", correct: false },
+        { text: "利率不够高，不值得做小额贷款", correct: false }
+      ],
+      feedback: {
+        correct: "✓ 准确！核心是信息不对称（Information Asymmetry）。银行无法判断谁会还款，只好拒绝所有\"不透明\"的申请人——这就是阿克洛夫「柠檬市场」问题。",
+        wrong: "再想想。银行有资金、有利润动机，但面对看不清的风险，最理性的选择是不贷款。"
+      },
+      nextLabel: "下一步：网贷的逻辑"
+    },
+    {
+      type: "choice",
+      icon: "📱",
+      title: "网贷的核心差异：如何解决信息问题？",
+      question: "蚂蚁金服、京东金融等平台能给无信用记录者贷款，主要依靠什么？",
+      choices: [
+        { text: "平台爱心贷款，不计风险", correct: false },
+        { text: "电商行为数据、消费记录、社交关系等替代性信用评估", correct: true },
+        { text: "政府补贴，亏本也要服务", correct: false },
+        { text: "利率足够高，坏账也能覆盖", correct: false }
+      ],
+      feedback: {
+        correct: "✓ 核心差异：平台掌握海量行为数据（你买什么、什么时候买、退货率等），能构建替代性信用画像，解决了传统银行没有的信息优势。",
+        wrong: "纯靠高利率不可持续。平台的核心竞争力是数据驱动的风控。"
+      },
+      nextLabel: "下一步：风险如何覆盖"
+    },
+    {
+      type: "diagram",
+      icon: "⚖️",
+      title: "风险覆盖机制：高利率与风险定价",
+      diagramId: "riskDiagram",
+      insight: "网贷的风险覆盖逻辑：\n• <strong>高利率</strong>：15-24%年化 vs 银行5-6%，超额利差覆盖坏账\n• <strong>大数定律</strong>：放贷1万人，即使10%违约，其余90%的利息足够覆盖\n• <strong>数据风控</strong>：精准识别高风险用户，提高拒贷率\n• <strong>P2P失败原因</strong>：没有真实风控，用新资金还旧债务——庞氏骗局",
+      nextLabel: "查看完整思路"
+    },
+    {
+      type: "summary",
+      icon: "💡",
+      title: "思维小结",
+      points: [
+        "银行拒贷根源：信息不对称 + 逆向选择（好客户被坏客户驱逐出市场）",
+        "网贷优势：平台数据 → 替代信用评分 → 解决信息不对称",
+        "风险覆盖：高利率（风险溢价）+ 大数定律 + 数据风控",
+        "P2P崩盘：大量平台没有真实风控，本质是庞氏骗局（以新还旧）",
+        "监管警示：郭树清：收益率>8%要警惕，>10%做好损失本金的准备"
+      ]
+    }
+  ]
+},
+{
+  id: 3,
+  label: "负利率",
+  text: "负利率违反\"时间价值\"吗？面对负利率，你会把钱取出来放在家里吗？",
+  hooks: ["货币时间价值", "持有成本", "负利率政策", "流动性陷阱"],
+  steps: [
+    {
+      type: "choice",
+      icon: "🔍",
+      title: "基本概念：时间价值是绝对的吗？",
+      question: "「货币时间价值」是说今天的钱比未来的钱更值钱，这是因为……",
+      choices: [
+        { text: "这是自然规律，利率永远不能为负", correct: false },
+        { text: "正常情况下，钱可以投资获利，放弃使用需要补偿", correct: true },
+        { text: "通货膨胀会让钱贬值，所以今天更值钱", correct: false },
+        { text: "人天生偏好当下，未来的钱不确定", correct: false }
+      ],
+      feedback: {
+        correct: "✓ 对！时间价值的本质是机会成本——钱可以用来投资创造价值，放弃使用需要正向补偿。但如果机会很少呢？",
+        wrong: "时间价值的核心是投资机会和不确定性，不是自然规律。当投资机会消失时，逻辑会变化。"
+      },
+      nextLabel: "下一步：负利率为何出现"
+    },
+    {
+      type: "spectrum",
+      icon: "📉",
+      title: "理解负利率的经济逻辑",
+      spectrumId: "rateSpectrum",
+      insight: "负利率出现的背景：\n• <strong>通缩预期</strong>：物价持续下跌，名义-2%实际上仍是正实际利率（-2%利率 vs -3%通胀 = +1%实际利率）\n• <strong>央行工具</strong>：ECB、日本央行用负利率惩罚银行「囤钱」，逼迫资金流向实体\n• <strong>安全溢价</strong>：在极度恐慌时，人们愿意付费「保险」（德国国债负利率仍被抢购）",
+      nextLabel: "下一步：你会取钱回家吗"
+    },
+    {
+      type: "choice",
+      icon: "🏠",
+      title: "决策分析：取钱回家合理吗？",
+      question: "假设银行利率 -0.5%，你有100万，取现放家里的实际成本是？",
+      choices: [
+        { text: "完全合理，省了0.5%的损失，没有任何代价", correct: false },
+        { text: "有隐性成本：保险箱、安全风险、无法享受支付便利", correct: true },
+        { text: "这是最优选择，因为现金永远比负利率存款好", correct: false },
+        { text: "现金没有通胀损失，所以绝对更好", correct: false }
+      ],
+      feedback: {
+        correct: "✓ 现金的隐性成本：储存成本（保险箱）、失窃风险、流动性下降（无法网络支付）、通胀侵蚀。负利率-0.5%的损失通常 < 现金的隐性成本，所以多数人仍选择存银行。",
+        wrong: "现金有真实的持有成本。负利率-0.5%实际上是给你留了99.5%，而现金储存、安全、使用不便等成本可能更高。"
+      },
+      nextLabel: "查看完整思路"
+    },
+    {
+      type: "summary",
+      icon: "💡",
+      title: "思维小结",
+      points: [
+        "时间价值基于机会成本，当投资回报极低时，名义利率可以为负",
+        "区分名义利率 vs 实际利率：通缩环境下，名义负利率可以是实际正利率",
+        "负利率政策工具：央行用负利率惩罚银行囤积准备金，逼迫信贷流向实体",
+        "取现的隐性成本：储存、安全、流动性损失往往 > 银行负利率损失",
+        "极端案例：欧洲机构投资者仍买负收益德国债券，原因是「安全资产溢价」"
+      ]
+    }
+  ]
+},
+{
+  id: 4,
+  label: "央行购债",
+  text: "如果央行大量买入国债，那么国债价格、收益率及企业融资成本会如何变化？",
+  hooks: ["债券定价", "价格与收益率反向", "传导机制", "量化宽松QE"],
+  steps: [
+    {
+      type: "choice",
+      icon: "🔍",
+      title: "第一关：债券价格与收益率的关系",
+      question: "债券价格上涨时，其收益率（Yield）会如何变化？",
+      choices: [
+        { text: "收益率也随之上涨", correct: false },
+        { text: "收益率下降（二者反向运动）", correct: true },
+        { text: "收益率不变，因为票面利率固定", correct: false },
+        { text: "收益率先涨后跌", correct: false }
+      ],
+      feedback: {
+        correct: "✓ 关键机制：债券价格 ↑ → 收益率 ↓。直觉：固定利息100元，债券越贵，你的实际回报率越低。这是理解央行操作的基础。",
+        wrong: "债券价格和收益率是反向关系。固定利息/更高价格 = 更低收益率。这是债券分析的基础。"
+      },
+      nextLabel: "下一步：央行买债发生什么"
+    },
+    {
+      type: "diagram",
+      icon: "🏦",
+      title: "传导链：央行买债 → 企业融资成本",
+      diagramId: "qeDiagram",
+      insight: "央行量化宽松（QE）的完整传导：\n<strong>步骤1</strong>：央行买入国债 → 国债需求增加 → 国债价格上涨\n<strong>步骤2</strong>：国债价格 ↑ → 国债收益率 ↓（无风险利率下降）\n<strong>步骤3</strong>：无风险利率 ↓ → 企业债、贷款参考利率 ↓\n<strong>步骤4</strong>：企业融资成本 ↓ → 投资增加 → 刺激经济",
+      nextLabel: "下一步：验证你的理解"
+    },
+    {
+      type: "choice",
+      icon: "📊",
+      title: "综合判断：QE的效果",
+      question: "美联储2020年大规模QE后，美国企业债利率的实际走向是？",
+      choices: [
+        { text: "企业债利率大幅上升，融资更困难", correct: false },
+        { text: "企业债利率历史性下降，大量企业发债筹资", correct: true },
+        { text: "企业债利率不受国债影响，各行其道", correct: false },
+        { text: "只有大企业受益，中小企业利率上升", correct: false }
+      ],
+      feedback: {
+        correct: "✓ 2020年美联储QE → 10年期国债收益率降至0.5%附近 → 投资级企业债利率同步下降 → 美国企业发债规模创历史纪录，大量以低息融资度过疫情危机。",
+        wrong: "国债是\"无风险基准利率\"，其他所有利率都在其基础上加风险溢价。国债利率下降会带动整个利率体系下移。"
+      },
+      nextLabel: "查看完整思路"
+    },
+    {
+      type: "summary",
+      icon: "💡",
+      title: "思维小结",
+      points: [
+        "债券价格 ↑ ↔ 收益率 ↓（固定利息/价格 = 收益率，负相关）",
+        "央行买债 → 供需改变 → 国债价格 ↑ → 国债收益率（无风险利率）↓",
+        "传导链：国债收益率 → 企业债利率 → 银行贷款利率 → 全社会融资成本",
+        "QE政策逻辑：通过压低无风险利率，推低全社会融资成本，刺激投资消费",
+        "副作用：资产价格泡沫、贫富差距扩大（资产持有者受益更多）"
+      ]
+    }
+  ]
+},
+{
+  id: 5,
+  label: "比特币",
+  text: "关于比特币：一种观点认为它是\"数字黄金\"，是未来的避险资产；另一种认为它没有内在价值，只是击鼓传花的骗局。你支持哪种？为什么？",
+  hooks: ["价值来源", "货币三要素", "避险资产", "稀缺性", "监管风险"],
+  steps: [
+    {
+      type: "choice",
+      icon: "🔍",
+      title: "分析框架：货币的三大功能",
+      question: "比特币目前最弱的货币功能是哪一项？",
+      choices: [
+        { text: "价值储藏（Store of Value）", correct: false },
+        { text: "交换媒介（Medium of Exchange）", correct: false },
+        { text: "计价单位（Unit of Account）", correct: true },
+        { text: "三项功能都很强", correct: false }
+      ],
+      feedback: {
+        correct: "✓ 比特币价格波动极大（一年内可暴涨暴跌50%+），几乎没有商家用它来定价商品。「计价单位」功能最弱，这是它成为主流货币的最大障碍。",
+        wrong: "比特币价格极不稳定，波动性是美元的50倍以上。在这种波动下，用它来定价商品几乎不可能——「计价单位」功能是最薄弱的。"
+      },
+      nextLabel: "下一步：比较黄金与比特币"
+    },
+    {
+      type: "choice",
+      icon: "⚖️",
+      title: "对比分析：比特币 vs 黄金",
+      question: "以下哪项是比特币相比黄金的真实优势？",
+      choices: [
+        { text: "比特币有工业用途，需求更稳定", correct: false },
+        { text: "比特币总量上限2100万枚，算法保证绝对稀缺性", correct: true },
+        { text: "各国央行都认可比特币为储备资产", correct: false },
+        { text: "比特币比黄金更抗通胀", correct: false }
+      ],
+      feedback: {
+        correct: "✓ 比特币的核心卖点：算法设定的2100万枚硬上限，没有任何机构可以超发——这是黄金无法保证的（每年新开采约3300吨）。稀缺性是「数字黄金」论的核心逻辑。",
+        wrong: "比特币没有工业用途，央行也普遍不认可。但它的「算法稀缺性」确实是黄金没有的特性。"
+      },
+      nextLabel: "下一步：反方论据"
+    },
+    {
+      type: "choice",
+      icon: "❓",
+      title: "批判性思维：「没有内在价值」的含义",
+      question: "批评者说比特币「没有内在价值」，这个批评是否也适用于法币（人民币/美元）？",
+      choices: [
+        { text: "不，法币由国家信用支撑，有本质区别", correct: false },
+        { text: "在某种程度上成立，法币价值也来自共同信念+强制执行，不是物理属性", correct: true },
+        { text: "法币由黄金储备支撑，比特币没有", correct: false },
+        { text: "法币有监管，所以有内在价值", correct: false }
+      ],
+      feedback: {
+        correct: "✓ 深刻洞察！1971年布雷顿森林体系崩溃后，美元早已脱离黄金。法币的价值来自：国家强制力（税收必须用本币缴纳）+ 网络效应（所有人都用）。比特币的价值也来自类似逻辑——但缺少国家强制力这一环。",
+        wrong: "1971年后，美元不再有黄金储备支撑。法币的价值基础比你想象的更「虚」——它也主要依赖集体信念和国家强制。"
+      },
+      nextLabel: "查看完整思路"
+    },
+    {
+      type: "summary",
+      icon: "💡",
+      title: "思维小结：两种观点都有道理",
+      points: [
+        "「数字黄金」论据：算法稀缺（2100万上限）、去中心化、抗审查、跨境流通便利",
+        "「无内在价值」论据：价格波动性极大、无法定价商品、无国家信用背书、监管风险高",
+        "关键分析框架：货币三要素（储藏/交换/计价）——比特币在「计价单位」最弱",
+        "深层洞察：所有货币价值都来自「集体信念」，区别在于法币有国家强制力",
+        "结论：比特币更像是「风险资产」而非避险资产，与纳斯达克相关性高于黄金",
+        "课程核心：价值来源于信任和共识，但稳定性来自制度和强制执行机制"
+      ]
+    }
+  ]
+}
+];
+
+// ─────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────
+let currentQ = 0;
+let stepStates = []; // per-question step completion
+
+// ─────────────────────────────────────────
+// DIAGRAMS DATA
+// ─────────────────────────────────────────
+const diagrams = {
+  fisherDiagram: `
+    <div style="font-size:12px;color:#5a4a3a;margin-bottom:10px;font-weight:600;">MV = PT — 货币数量方程</div>
+    <div class="flow-row">
+      <div class="flow-box cause">M × 2</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box neutral">V不变, T不变</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box warn">P × 2（物价翻倍）</div>
+    </div>
+    <div class="flow-label">印钱量翻倍 → 物价翻倍 → 购买力不变</div>
+    <div class="flow-row" style="margin-top:12px;">
+      <div class="flow-box cause">M × 2</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box good">T也增加（闲置产能激活）</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box good">P涨幅 < M增幅（真实增长）</div>
+    </div>
+    <div class="flow-label">仅当有闲置生产能力时，印钱才可能带来真实增长</div>
+  `,
+  riskDiagram: `
+    <div style="font-size:12px;color:#5a4a3a;margin-bottom:10px;font-weight:600;">P2P平台风险覆盖逻辑（正常平台 vs 庞氏平台）</div>
+    <div class="flow-row">
+      <div class="flow-box cause">放贷100人</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box neutral">10%违约（10人）</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box good">90人×20%利息 > 10人本金损失</div>
+    </div>
+    <div class="flow-label">正常风险定价：高利率 + 大数定律 = 可持续</div>
+    <div class="flow-row" style="margin-top:12px;">
+      <div class="flow-box warn">P2P坏平台</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box warn">无真实风控</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box warn">以新还旧</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box warn">庞氏崩盘</div>
+    </div>
+    <div class="flow-label">2018年5,409家问题平台：本质是庞氏骗局</div>
+  `,
+  qeDiagram: `
+    <div style="font-size:12px;color:#5a4a3a;margin-bottom:10px;font-weight:600;">央行QE → 企业融资成本完整传导链</div>
+    <div class="flow-row">
+      <div class="flow-box cause">央行买入国债</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box cause">国债价格 ↑</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box cause">国债收益率 ↓</div>
+    </div>
+    <div class="flow-row" style="margin-top:8px;">
+      <div class="flow-box neutral">无风险利率 ↓</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box good">企业债利率 ↓</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box good">银行贷款利率 ↓</div>
+    </div>
+    <div class="flow-row" style="margin-top:8px;">
+      <div class="flow-box good">融资成本 ↓</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box good">投资/消费 ↑</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box good">经济刺激</div>
+    </div>
+    <div class="flow-row" style="margin-top:8px;">
+      <div class="flow-box warn">副作用：资产泡沫</div>
+      <div class="flow-arrow">+</div>
+      <div class="flow-box warn">贫富差距扩大</div>
+    </div>
+  `
+};
+
+// ─────────────────────────────────────────
+// RENDER
+// ─────────────────────────────────────────
+function init() {
+  renderNav();
+  renderQuestion(0);
+}
+
+function renderNav() {
+  const nav = document.getElementById('navDots');
+  nav.innerHTML = questions.map((q, i) => `
+    <div class="nav-dot ${i === currentQ ? 'active' : ''} ${stepStates[i]?.completed ? 'completed' : ''}"
+         onclick="jumpToQ(${i})" id="navDot${i}">
+      <span class="dot-num">${i + 1}</span>
+      ${q.label}
+    </div>
+  `).join('');
+}
+
+function renderQuestion(qIdx) {
+  const q = questions[qIdx];
+  if (!stepStates[qIdx]) {
+    stepStates[qIdx] = { unlockedStep: 0, completed: false, answers: {} };
+  }
+
+  const container = document.getElementById('mainContent');
+  const existing = document.getElementById(`qcard-${qIdx}`);
+  if (existing) {
+    existing.classList.add('visible');
+    setTimeout(() => existing.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+    return;
+  }
+
+  const completionScreen = document.getElementById('completionScreen');
+
+  const card = document.createElement('div');
+  card.className = 'q-card visible';
+  card.id = `qcard-${qIdx}`;
+
+  card.innerHTML = `
+    <div class="q-header">
+      <div class="q-num">${String(q.id).padStart(2, '0')}</div>
+      <div class="q-meta">
+        <div class="q-label">QUESTION ${q.id} / ${questions.length} · ${q.label}</div>
+        <div class="q-text">${q.text}</div>
+      </div>
+    </div>
+    <div class="knowledge-hooks">
+      <span class="hooks-label">知识点 ·</span>
+      ${q.hooks.map(h => `<span class="hook-chip" onclick="toggleHook(this)">${h}</span>`).join('')}
+    </div>
+    <div class="steps-container" id="steps-${qIdx}">
+      ${q.steps.map((step, si) => renderStep(qIdx, si, step)).join('')}
+    </div>
+    <div class="q-footer" id="footer-${qIdx}">
+      <span class="q-status">思考完成 ✓</span>
+      ${qIdx < questions.length - 1
+        ? `<button class="next-q-btn" onclick="nextQuestion(${qIdx})">下一个问题 →</button>`
+        : `<button class="next-q-btn" onclick="showCompletion()">完成全部 🎓</button>`
+      }
+    </div>
+  `;
+
+  container.insertBefore(card, completionScreen);
+  updateStepLocks(qIdx);
+  updateProgress();
+}
+
+function renderStep(qIdx, stepIdx, step) {
+  if (step.type === 'choice') {
+    return `
+      <div class="step" id="step-${qIdx}-${stepIdx}">
+        <div class="step-header">
+          <div class="step-icon">${step.icon}</div>
+          <div class="step-title">${step.title}</div>
+        </div>
+        <div style="margin-left:38px;font-size:13px;color:var(--ink-light);margin-bottom:10px;line-height:1.6;">${step.question}</div>
+        <div class="choices">
+          ${step.choices.map((c, ci) => `
+            <button class="choice-btn" onclick="selectChoice(${qIdx}, ${stepIdx}, ${ci})">${c.text}</button>
+          `).join('')}
+        </div>
+        <div class="feedback-box" id="fb-${qIdx}-${stepIdx}"></div>
+        <button class="next-step-btn" id="nsb-${qIdx}-${stepIdx}" onclick="unlockNext(${qIdx}, ${stepIdx})">${step.nextLabel || '继续'}</button>
+      </div>
+    `;
+  } else if (step.type === 'diagram') {
+    return `
+      <div class="step" id="step-${qIdx}-${stepIdx}">
+        <div class="step-header">
+          <div class="step-icon">${step.icon}</div>
+          <div class="step-title">${step.title}</div>
+        </div>
+        <div class="insight-box show" style="display:block;margin-left:38px;">
+          <span class="insight-icon">💡</span>${step.insight.replace(/\n/g, '<br>')}
+        </div>
+        <div class="flow-diagram show" id="diag-${step.diagramId}" style="display:block;">
+          ${diagrams[step.diagramId] || ''}
+        </div>
+        <button class="next-step-btn show" id="nsb-${qIdx}-${stepIdx}" onclick="unlockNext(${qIdx}, ${stepIdx})">${step.nextLabel || '继续'}</button>
+      </div>
+    `;
+  } else if (step.type === 'spectrum') {
+    return `
+      <div class="step" id="step-${qIdx}-${stepIdx}">
+        <div class="step-header">
+          <div class="step-icon">${step.icon}</div>
+          <div class="step-title">${step.title}</div>
+        </div>
+        <div class="spectrum-wrap show" style="display:block;margin-left:38px;">
+          <div style="font-size:12px;color:var(--neutral);margin-bottom:8px;">利率水平光谱</div>
+          <div class="spectrum-track">
+            <div class="spectrum-point" id="specPoint" style="left:15%;"></div>
+          </div>
+          <div class="spectrum-labels">
+            <span>超低/负利率<br>(ECB -0.5%)</span>
+            <span style="text-align:center">零利率<br>(BOJ 0%)</span>
+            <span style="text-align:right">高利率<br>(US 2022 5.5%)</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button onclick="moveSpectrum('negative')" style="padding:5px 12px;font-size:12px;background:var(--blue);color:white;border:none;border-radius:3px;cursor:pointer;">负利率区间</button>
+            <button onclick="moveSpectrum('zero')" style="padding:5px 12px;font-size:12px;background:var(--neutral);color:white;border:none;border-radius:3px;cursor:pointer;">零利率</button>
+            <button onclick="moveSpectrum('high')" style="padding:5px 12px;font-size:12px;background:var(--red);color:white;border:none;border-radius:3px;cursor:pointer;">高利率</button>
+          </div>
+        </div>
+        <div class="insight-box show" style="display:block;margin-left:38px;margin-top:10px;">
+          <span class="insight-icon">💡</span>${step.insight.replace(/\n/g, '<br>')}
+        </div>
+        <button class="next-step-btn show" id="nsb-${qIdx}-${stepIdx}" onclick="unlockNext(${qIdx}, ${stepIdx})">${step.nextLabel || '继续'}</button>
+      </div>
+    `;
+  } else if (step.type === 'summary') {
+    return `
+      <div class="step" id="step-${qIdx}-${stepIdx}">
+        <div class="step-header">
+          <div class="step-icon">${step.icon}</div>
+          <div class="step-title">${step.title}</div>
+        </div>
+        <div class="summary-card show" style="display:block;">
+          <div class="summary-title">🧭 ${step.title}</div>
+          <ul class="summary-points">
+            ${step.points.map(p => `<li>${p}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    `;
+  }
+  return '';
+}
+
+function updateStepLocks(qIdx) {
+  const state = stepStates[qIdx];
+  const q = questions[qIdx];
+  q.steps.forEach((_, si) => {
+    const stepEl = document.getElementById(`step-${qIdx}-${si}`);
+    if (!stepEl) return;
+    if (si <= state.unlockedStep) {
+      stepEl.classList.add('unlocked');
+    } else {
+      stepEl.classList.remove('unlocked');
+    }
+  });
+}
+
+function selectChoice(qIdx, stepIdx, choiceIdx) {
+  const step = questions[qIdx].steps[stepIdx];
+  const choice = step.choices[choiceIdx];
+  const btns = document.querySelectorAll(`#step-${qIdx}-${stepIdx} .choice-btn`);
+  const fb = document.getElementById(`fb-${qIdx}-${stepIdx}`);
+  const nsb = document.getElementById(`nsb-${qIdx}-${stepIdx}`);
+
+  // Disable all
+  btns.forEach(b => b.disabled = true);
+
+  if (choice.correct) {
+    btns[choiceIdx].classList.add('selected-correct');
+    fb.className = 'feedback-box show correct';
+    fb.innerHTML = step.feedback.correct;
+  } else {
+    btns[choiceIdx].classList.add('selected-wrong');
+    fb.className = 'feedback-box show wrong';
+    fb.innerHTML = '✗ ' + step.feedback.wrong;
+    // Reveal correct
+    step.choices.forEach((c, ci) => {
+      if (c.correct) btns[ci].classList.add('reveal-correct');
+    });
+  }
+
+  if (nsb) nsb.classList.add('show');
+
+  stepStates[qIdx].answers[stepIdx] = choiceIdx;
+}
+
+function unlockNext(qIdx, stepIdx) {
+  const q = questions[qIdx];
+  const nextStep = stepIdx + 1;
+
+  if (nextStep < q.steps.length) {
+    stepStates[qIdx].unlockedStep = nextStep;
+    updateStepLocks(qIdx);
+    // Scroll to next step
+    const nextEl = document.getElementById(`step-${qIdx}-${nextStep}`);
+    if (nextEl) setTimeout(() => nextEl.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  } else {
+    // All steps done
+    stepStates[qIdx].completed = true;
+    stepStates[qIdx].unlockedStep = q.steps.length - 1;
+    updateStepLocks(qIdx);
+    document.getElementById(`footer-${qIdx}`).classList.add('show');
+    updateProgress();
+    renderNav();
+    setTimeout(() => {
+      document.getElementById(`footer-${qIdx}`).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 200);
+  }
+
+  // Hide the clicked button
+  const nsb = document.getElementById(`nsb-${qIdx}-${stepIdx}`);
+  if (nsb) nsb.style.display = 'none';
+}
+
+function nextQuestion(qIdx) {
+  const nextIdx = qIdx + 1;
+  if (nextIdx < questions.length) {
+    currentQ = nextIdx;
+    renderQuestion(nextIdx);
+    renderNav();
+    setTimeout(() => {
+      document.getElementById(`qcard-${nextIdx}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+}
+
+function jumpToQ(idx) {
+  // Allow free navigation to any question
+  currentQ = idx;
+  renderQuestion(idx);
+  renderNav();
+  const card = document.getElementById(`qcard-${idx}`);
+  if (card) setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+
+function showCompletion() {
+  document.getElementById('completionScreen').classList.add('show');
+  updateProgress();
+  setTimeout(() => {
+    document.getElementById('completionScreen').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 100);
+}
+
+function updateProgress() {
+  const completed = stepStates.filter(s => s?.completed).length;
+  const total = questions.length;
+  const pct = (completed / total) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function toggleHook(el) {
+  el.classList.toggle('active');
+}
+
+function moveSpectrum(zone) {
+  const point = document.getElementById('specPoint');
+  if (!point) return;
+  const positions = { negative: '15%', zero: '50%', high: '85%' };
+  point.style.left = positions[zone];
+}
+
+function restart() {
+  stepStates = [];
+  currentQ = 0;
+  const main = document.getElementById('mainContent');
+  // Remove all q-cards
+  document.querySelectorAll('.q-card').forEach(c => c.remove());
+  document.getElementById('completionScreen').classList.remove('show');
+  document.getElementById('progressBar').style.width = '0%';
+  init();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Start
+init();
+</script>
+</body>
+</html>
